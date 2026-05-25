@@ -81,7 +81,7 @@ public struct ColorfulTheme: Theme {
     public var typography: any SemanticTypography {
         factory.typography(
             scale: scale,
-            buttonWeight: .heavy,
+            actionWeight: .heavy,
             design: Primitives.standard.type.design.expressive
         )
     }

@@ -25,6 +25,7 @@ struct ThemeSemanticSizing: SemanticSizing {
 
 struct ThemeSemanticTypography: SemanticTypography {
     let app: SemanticTypographySet
+    let axes: SemanticTypographyAxes
 }
 
 struct ThemeSemanticRadius: SemanticRadius {

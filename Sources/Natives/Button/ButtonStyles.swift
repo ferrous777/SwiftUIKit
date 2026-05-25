@@ -13,7 +13,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
             : states.disabled
 
         configuration.label
-            .font(theme.typography.app.buttonLabel.font)
+            .font(theme.typography.app.action.font)
             .foregroundStyle(palette.foreground)
             .padding(.horizontal, theme.spacing.inset.regular)
             .padding(.vertical, theme.spacing.inset.compact)
@@ -42,7 +42,7 @@ public struct SecondaryButtonStyle: ButtonStyle {
             : states.disabled
 
         configuration.label
-            .font(theme.typography.app.buttonLabel.font)
+            .font(theme.typography.app.action.font)
             .foregroundStyle(palette.foreground)
             .padding(.horizontal, theme.spacing.inset.regular)
             .padding(.vertical, theme.spacing.inset.compact)
@@ -70,7 +70,7 @@ public struct DangerButtonStyle: ButtonStyle {
             : states.disabled
 
         return configuration.label
-            .font(theme.typography.app.buttonLabel.font)
+            .font(theme.typography.app.action.font)
             .foregroundStyle(palette.foreground)
             .padding(.horizontal, theme.spacing.inset.regular)
             .padding(.vertical, theme.spacing.inset.compact)
@@ -98,7 +98,7 @@ public struct GhostButtonStyle: ButtonStyle {
             : states.disabled
 
         configuration.label
-            .font(theme.typography.app.buttonLabel.font)
+            .font(theme.typography.app.action.font)
             .foregroundStyle(palette.foreground)
             .padding(.horizontal, theme.spacing.inset.compact)
             .padding(.vertical, theme.spacing.inset.compact)

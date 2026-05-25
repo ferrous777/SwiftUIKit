@@ -81,7 +81,7 @@ public struct PaperTheme: Theme {
     public var typography: any SemanticTypography {
         factory.typography(
             scale: scale,
-            buttonWeight: .semibold,
+            actionWeight: .semibold,
             design: Primitives.standard.type.design.accent
         )
     }

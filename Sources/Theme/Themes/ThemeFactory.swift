@@ -132,15 +132,46 @@ struct ThemeFactory {
         )
     }
 
-    func typography(scale: any Scale, buttonWeight: Font.Weight, design: Font.Design) -> ThemeSemanticTypography {
-        ThemeSemanticTypography(
+    func typography(scale: any Scale, actionWeight: Font.Weight, design: Font.Design) -> ThemeSemanticTypography {
+        let axes = SemanticTypographyAxes(
+            families: SemanticTypographyFamilies(),
+            weights: SemanticTypographyWeights(
+                regular: .regular,
+                medium: .medium,
+                semibold: .semibold,
+                bold: .bold,
+                heavy: .heavy
+            ),
+            sizes: SemanticTypographySizes(
+                text75: scaledFontSize(primitives.type.size.key75, scale: scale),
+                text88: scaledFontSize(primitives.type.size.key88, scale: scale),
+                text100: scaledFontSize(primitives.type.size.key100, scale: scale),
+                text113: scaledFontSize(primitives.type.size.key113, scale: scale),
+                text125: scaledFontSize(primitives.type.size.key125, scale: scale),
+                text138: scaledFontSize(primitives.type.size.key138, scale: scale),
+                text150: scaledFontSize(primitives.type.size.key150, scale: scale),
+                text163: scaledFontSize(primitives.type.size.key163, scale: scale),
+                text175: scaledFontSize(primitives.type.size.key175, scale: scale),
+                text188: scaledFontSize(primitives.type.size.key188, scale: scale),
+                text200: scaledFontSize(primitives.type.size.key200, scale: scale),
+                actionCompact: scaledFontSize(primitives.type.size.key75, scale: scale),
+                actionRegular: scaledFontSize(primitives.type.size.key88, scale: scale),
+                actionLarge: scaledFontSize(primitives.type.size.key100, scale: scale)
+            )
+        )
+
+        return ThemeSemanticTypography(
             app: SemanticTypographySet(
-                display: fontToken(size: primitives.type.size.key175, weight: primitives.type.weight.bold, design: design, scale: scale),
-                title: fontToken(size: primitives.type.size.key112, weight: primitives.type.weight.semibold, design: design, scale: scale),
+                display: fontToken(size: primitives.type.size.key200, weight: primitives.type.weight.bold, design: design, scale: scale),
+                title: fontToken(size: primitives.type.size.key113, weight: primitives.type.weight.semibold, design: design, scale: scale),
                 body: fontToken(size: primitives.type.size.key100, weight: primitives.type.weight.regular, design: design, scale: scale),
                 label: fontToken(size: primitives.type.size.key88, weight: primitives.type.weight.regular, design: design, scale: scale),
-                buttonLabel: fontToken(size: primitives.type.size.key88, weight: buttonWeight, design: design, scale: scale)
-            )
+                action: fontToken(size: primitives.type.size.key88, weight: actionWeight, design: design, scale: scale),
+                meta: fontToken(size: primitives.type.size.key75, weight: primitives.type.weight.regular, design: design, scale: scale),
+                code: fontToken(size: primitives.type.size.key88, weight: primitives.type.weight.regular, design: .monospaced, scale: scale),
+                iconSymbol: fontToken(size: primitives.type.size.key100, weight: primitives.type.weight.bold, design: .default, scale: scale)
+            ),
+            axes: axes
         )
     }
 

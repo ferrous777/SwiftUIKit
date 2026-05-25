@@ -40,7 +40,7 @@ public struct MinimalFilterStyle: FilterStyle {
                     configuration.onToggle(option.id)
                 } label: {
                     Text(option.title)
-                        .font(theme.typography.app.label.font)
+                        .font(theme.typography.app.action.font)
                         .foregroundStyle(palette.foreground)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: theme.sizing.app.controlHeight)
@@ -97,7 +97,7 @@ public struct PillFilterStyle: FilterStyle {
                     configuration.onToggle(option.id)
                 } label: {
                     Text(option.title)
-                        .font(theme.typography.app.label.font)
+                        .font(theme.typography.app.action.font)
                         .foregroundStyle(palette.foreground)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: theme.sizing.app.controlHeight)

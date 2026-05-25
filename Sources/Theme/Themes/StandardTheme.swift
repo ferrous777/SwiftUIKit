@@ -151,7 +151,7 @@ public struct StandardTheme: Theme {
     public var typography: any SemanticTypography {
         factory.typography(
             scale: scale,
-            buttonWeight: .bold,
+            actionWeight: .bold,
             design: Primitives.standard.type.design.standard
         )
     }

@@ -50,7 +50,7 @@ public struct MinimalTabGroupStyle: TabGroupStyle {
                             }
                             Text(tab.title)
                         }
-                        .font(theme.typography.app.label.font)
+                        .font(theme.typography.app.action.font)
                         .foregroundStyle(palette.foreground)
                         .padding(.horizontal, theme.spacing.inset.regular)
                         .padding(.vertical, theme.spacing.inset.compact)
@@ -93,7 +93,7 @@ public struct SegmentedTabGroupStyle: TabGroupStyle {
                                 }
                                 Text(tab.title)
                             }
-                            .font(theme.typography.app.label.font)
+                            .font(theme.typography.app.action.font)
                             .frame(maxWidth: .infinity)
 
                             Rectangle()

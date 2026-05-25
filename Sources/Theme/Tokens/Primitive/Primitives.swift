@@ -125,18 +125,29 @@ public struct TypeSizeScale: Sendable {
     public var key75: CGFloat
     public var key88: CGFloat
     public var key100: CGFloat
-    public var key112: CGFloat
+    public var key113: CGFloat
+    public var key125: CGFloat
     public var key138: CGFloat
+    public var key150: CGFloat
+    public var key163: CGFloat
     public var key175: CGFloat
+    public var key188: CGFloat
+    public var key200: CGFloat
 
     public init(key100: CGFloat = 16) {
         self.key75 = key100 * 0.75
         self.key88 = key100 * 0.875
         self.key100 = key100
-        self.key112 = key100 * 1.125
+        self.key113 = key100 * 1.125
+        self.key125 = key100 * 1.25
         self.key138 = key100 * 1.375
+        self.key150 = key100 * 1.5
+        self.key163 = key100 * 1.625
         self.key175 = key100 * 1.75
+        self.key188 = key100 * 1.875
+        self.key200 = key100 * 2.0
     }
+
 }
 
 public struct TypeWeightScale: Sendable {
