@@ -8,12 +8,14 @@ This repository contains a protocol-first SwiftUI design system. Theme and style
 
 ## Where Things Live
 
-- `Sources/Theme/` contains theme protocols, concrete themes, theme scales, and tokens.
-- `Sources/Core/` contains shared design-system guidance and helpers.
-- `Sources/Components/` contains custom components that follow the 6-step style pattern.
-- `Sources/Natives/` contains native SwiftUI styles and DS wrappers for controls without public style protocols.
-- `Demo/Sources/ContentView.swift` is the showcase/catalog.
-- `Demo/Sources/MyApp.swift` hosts the demo app entry point.
+- `Sources/SwiftUIKitTokens/` is the `SwiftUIKitTokens` product: theme protocols, concrete themes, theme scales, and tokens.
+- `Sources/SwiftUIKit/` is the `SwiftUIKit` product, which re-exports the tokens:
+  - `Core/` contains shared design-system guidance and helpers.
+  - `Components/` contains custom components that follow the 6-step style pattern.
+  - `Natives/` contains native SwiftUI styles and DS wrappers for controls without public style protocols.
+  - `Resources/` contains localized strings.
+- `Tests/SwiftUIKitTests/` contains the Swift Testing suites and the snapshot references under `__Snapshots__/`.
+- `SwiftUIDemo/SwiftUIDemo.xcodeproj` is the showcase app; `SwiftUIDemo/SwiftUIDemo/ContentView.swift` is its catalog.
 - `docs/` contains the migration plan and progress tracker.
 
 ## Design System Rules (Authoritative)

@@ -5,7 +5,7 @@
 //  Created by Zachary Heusinkveld on 5/24/26.
 //
 
-import DesignSystem
+import SwiftUIKit
 import SwiftUI
 
 @main
