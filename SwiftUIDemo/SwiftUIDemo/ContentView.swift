@@ -1,5 +1,5 @@
 import Combine
-import DesignSystem
+import SwiftUIKit
 import SwiftUI
 
 @MainActor
@@ -27,7 +27,8 @@ final class AppearanceStore: ObservableObject {
     let themeOptions: [ThemeOption] = [
         ThemeOption(id: "standard", nameKey: "appearance.theme.standard", make: { StandardTheme(scale: $0) }),
         ThemeOption(id: "paper", nameKey: "appearance.theme.paper", make: { PaperTheme(scale: $0) }),
-        ThemeOption(id: "colorful", nameKey: "appearance.theme.colorful", make: { ColorfulTheme(scale: $0) })
+        ThemeOption(id: "colorful", nameKey: "appearance.theme.colorful", make: { ColorfulTheme(scale: $0) }),
+        ThemeOption(id: "washi", nameKey: "appearance.theme.washi", make: { WashiTheme(scale: $0) })
     ]
 
     let scaleOptions: [ScaleOption] = [
@@ -88,6 +89,7 @@ struct ContentView: View {
         case stepper
         case label
         case navigationLink
+        case essentials
 
         var id: String { rawValue }
 
@@ -110,6 +112,7 @@ struct ContentView: View {
             case .stepper: return "component.stepper.title"
             case .label: return "component.label.title"
             case .navigationLink: return "component.navigation-link.title"
+            case .essentials: return "component.essentials.title"
             }
         }
 
@@ -132,6 +135,7 @@ struct ContentView: View {
             case .stepper: return "component.stepper.subtitle"
             case .label: return "component.label.subtitle"
             case .navigationLink: return "component.navigation-link.subtitle"
+            case .essentials: return "component.essentials.subtitle"
             }
         }
 
@@ -154,6 +158,7 @@ struct ContentView: View {
             case .stepper: return "plus.forwardslash.minus"
             case .label: return "tag"
             case .navigationLink: return "arrowshape.turn.up.right"
+            case .essentials: return "square.grid.2x2"
             }
         }
     }
@@ -259,6 +264,8 @@ private struct ComponentDemoScreen: View {
                         LabelDemoSection()
                     case .navigationLink:
                         NavigationLinkDemoSection()
+                    case .essentials:
+                        MergedComponentsDemoSection()
                     }
                 }
                 .padding(20)
@@ -1053,6 +1060,53 @@ private struct NudgeDemoSection: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.top, 4)
+        }
+    }
+}
+
+/// The components that came over from DailyGrind's Core and psion-core.
+private struct MergedComponentsDemoSection: View {
+    @State private var name = ""
+    @State private var furigana = true
+    @State private var romaji = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            DSLabel.headline("Headline")
+            DSLabel.title("Title")
+            DSLabel.body("Body text in the theme's body font.")
+            DSLabel.caption("Caption")
+
+            DSButton("Primary") {}
+            HStack {
+                DSButton("Secondary", kind: .secondary, size: .small) {}
+                DSButton("Accent", kind: .accent, size: .small) {}
+                DSButton("Delete", kind: .destructive, size: .small) {}
+            }
+            HStack {
+                DSButton("Outlined", kind: .outlined) {}
+                DSButton("Text", kind: .text) {}
+                DSButton("Saving", isLoading: true) {}
+            }
+            HStack {
+                ToggleButton("Furigana", systemImage: "textformat", isOn: $furigana)
+                ToggleButton("Romaji", systemImage: "character", isOn: $romaji)
+            }
+            HStack {
+                Icon.success()
+                Icon.error()
+                Icon.warning()
+                Icon.info()
+            }
+            InputField(
+                "Name", placeholder: "Your name", text: $name,
+                validationState: name.isEmpty ? .normal : .success,
+                message: name.isEmpty ? nil : "Looks good")
+            ProgressDisplay(current: 3, total: 10, label: "Chapter progress")
+            Card {
+                DSLabel.body("A card cut from the theme's sheet.")
+            }
+            .cardStyle(.paper)
         }
     }
 }
