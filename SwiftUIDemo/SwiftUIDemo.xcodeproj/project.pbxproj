@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9A1111112FC3B2CB0055F945 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 9A1111122FC3B2CB0055F945 /* DesignSystem */; };
+		9A1111112FC3B2CB0055F945 /* SwiftUIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9A1111122FC3B2CB0055F945 /* SwiftUIKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,7 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9A1111112FC3B2CB0055F945 /* DesignSystem in Frameworks */,
+				9A1111112FC3B2CB0055F945 /* SwiftUIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -117,7 +117,7 @@
 			);
 			name = SwiftUIDemo;
 			packageProductDependencies = (
-				9A1111122FC3B2CB0055F945 /* DesignSystem */,
+				9A1111122FC3B2CB0055F945 /* SwiftUIKit */,
 			);
 			productName = SwiftUIDemo;
 			productReference = 8EEEEADA2FC3B2CA0055F945 /* SwiftUIDemo.app */;
@@ -621,10 +621,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		9A1111122FC3B2CB0055F945 /* DesignSystem */ = {
+		9A1111122FC3B2CB0055F945 /* SwiftUIKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9A1111132FC3B2CB0055F945 /* XCLocalSwiftPackageReference ".." */;
-			productName = DesignSystem;
+			productName = SwiftUIKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
