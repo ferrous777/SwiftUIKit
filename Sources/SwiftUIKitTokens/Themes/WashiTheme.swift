@@ -30,8 +30,9 @@ public struct WashiTheme: Theme {
             surfaceInverse: p.onSurface,
             overlayPrimary: p.primarySubtle,
             overlaySecondary: p.primaryContainer,
-            fillPrimary: p.primaryContainer,
-            fillSecondary: p.secondaryContainer,
+            // Fills carry on-primary text (outgoing bubbles) and progress, so the first is solid ink.
+            fillPrimary: p.primary,
+            fillSecondary: p.primaryContainer,
             fillTertiary: p.surfaceContainer,
             textPrimary: p.onBackground,
             textSecondary: p.onSurfaceVariant,
