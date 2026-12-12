@@ -48,11 +48,27 @@ struct BrandThemeTests {
         #expect(roles.onSurface.contrast(with: roles.surfaceContainerHigh) >= 4.5)
         #expect(roles.onSurfaceVariant.contrast(with: roles.surface) >= 3, "secondary text")
         #expect(roles.onPrimary.contrast(with: roles.primary) >= 4.5, "filled buttons")
-        #expect(roles.onSecondary.contrast(with: roles.secondary) >= 4.5)
+        #expect(roles.onSecondary.contrast(with: roles.secondary) >= 4.5, "selected secondary")
+        // The pairs enabled controls and banners draw: secondary buttons at rest, hovered,
+        // focused (secondaryContainer) and pressed (secondarySubtle), and info banners.
+        #expect(roles.secondary.contrast(with: roles.secondaryContainer) >= 4.5, "secondary button label")
+        #expect(roles.secondary.contrast(with: roles.secondarySubtle) >= 4.5, "pressed secondary button")
+        #expect(roles.accent.contrast(with: roles.accentContainer) >= 4.5, "info banner text")
+        #expect(roles.onAccent.contrast(with: roles.accent) >= 4.5)
         #expect(roles.outline.contrast(with: roles.background) >= 1.5)
         // Containers sit between the brand colour and the paper, close to the paper.
         #expect(roles.primaryContainer.contrast(with: roles.background) < roles.primary.contrast(with: roles.background))
         #expect(roles.primarySubtle.contrast(with: roles.background) < roles.primaryContainer.contrast(with: roles.background))
+    }
+
+    @Test func aColourThatAlreadyReadsIsKept() {
+        let paper = RGB(0.965, 0.973, 0.953)
+        let ink = RGB(0.118, 0.227, 0.184)
+        #expect(ink.readable(on: [paper], toward: RGB(0, 0, 0)) == ink)
+        let saffron = RGB(0.890, 0.635, 0.102)
+        let deepened = saffron.readable(on: [saffron.mixed(with: paper, 0.8)], toward: ink)
+        #expect(deepened != saffron)
+        #expect(deepened.contrast(with: saffron.mixed(with: paper, 0.8)) >= 4.5)
     }
 
     @Test func aBrandThemeUsesPlainSurfacesAndTheChosenHeadings() {

@@ -71,6 +71,18 @@ extension RGB {
         return (max(a, b) + 0.05) / (min(a, b) + 0.05)
     }
 
+    /// The least change to this colour, mixing it toward `target`, that gives at least
+    /// `minimum` contrast on every background. Unchanged when it already reads.
+    func readable(on backgrounds: [RGB], toward target: RGB, minimum: Double = 4.5) -> RGB {
+        var amount = 0.0
+        var color = self
+        while amount < 1, backgrounds.contains(where: { color.contrast(with: $0) < minimum }) {
+            amount += 0.05
+            color = mixed(with: target, amount)
+        }
+        return color
+    }
+
     /// Whichever of `first` and `second` reads better on this colour.
     func bestText(_ first: RGB, _ second: RGB) -> RGB {
         contrast(with: first) >= contrast(with: second) ? first : second
@@ -92,13 +104,18 @@ struct BrandRoles {
         onPrimary = primary.bestText(paper, ink)
         primaryContainer = primary.mixed(with: paper, 0.80)
         primarySubtle = primary.mixed(with: paper, 0.90)
-        self.secondary = secondary
-        onSecondary = secondary.bestText(paper, ink)
+        // Secondary and accent are also drawn as text on their own washes (secondary buttons,
+        // info banners). A light brand colour such as saffron is deepened toward the ink until
+        // it reads there; the washes keep the brand colour as given.
         secondaryContainer = secondary.mixed(with: paper, 0.80)
         secondarySubtle = secondary.mixed(with: paper, 0.88)
-        self.accent = accent
+        let readableSecondary = secondary.readable(on: [secondaryContainer, secondarySubtle], toward: ink)
+        self.secondary = readableSecondary
+        onSecondary = readableSecondary.bestText(paper, ink)
         accentContainer = accent.mixed(with: paper, 0.80)
-        onAccent = accent.bestText(paper, ink)
+        let readableAccent = accent.readable(on: [accentContainer], toward: ink)
+        self.accent = readableAccent
+        onAccent = readableAccent.bestText(paper, ink)
         onAccentSubtle = accent.mixed(with: ink, 0.35)
         background = paper
         onBackground = ink
