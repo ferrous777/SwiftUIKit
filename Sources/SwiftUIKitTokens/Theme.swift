@@ -76,4 +76,14 @@ public extension Theme where Self == ColorfulTheme {
 
 public extension Theme where Self == WashiTheme {
     static var washi: WashiTheme { .init() }
+
+    /// An app's own look, from its brand colours. Plain surfaces and sans headings by default.
+    static func brand(
+        _ colors: BrandColors,
+        headingDesign: Font.Design = .default,
+        texture: SemanticTextureStyle = .none,
+        scale: any Scale = BalancedScale()
+    ) -> WashiTheme {
+        WashiTheme(scale: scale, palette: WashiPalette(brand: colors), headingDesign: headingDesign, texture: texture)
+    }
 }

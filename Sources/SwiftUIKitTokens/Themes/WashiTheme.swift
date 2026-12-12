@@ -10,10 +10,21 @@ public struct WashiTheme: Theme {
 
     /// The named pigments this theme is built from.
     public let palette: WashiPalette
+    /// The typeface design for display, heading and title text. Body text is always sans.
+    public let headingDesign: Font.Design
+    /// The grain drawn on surfaces.
+    public let texture: SemanticTextureStyle
 
-    public init(scale: any Scale = BalancedScale(), palette: WashiPalette = .standard) {
+    public init(
+        scale: any Scale = BalancedScale(),
+        palette: WashiPalette = .standard,
+        headingDesign: Font.Design = .serif,
+        texture: SemanticTextureStyle = .washi
+    ) {
         self.scale = scale
         self.palette = palette
+        self.headingDesign = headingDesign
+        self.texture = texture
     }
 
     public var colors: any SemanticColors {
@@ -42,7 +53,7 @@ public struct WashiTheme: Theme {
             iconSecondary: p.onSurfaceVariant,
             iconDisabled: p.outline,
             iconOnPrimary: p.onPrimary,
-            texture: SemanticTextureValues(surface: .washi),
+            texture: SemanticTextureValues(surface: texture),
             borderSubtle: p.outlineVariant,
             borderStrong: p.outline,
             focus: p.primary,
@@ -96,7 +107,7 @@ public struct WashiTheme: Theme {
 
     public var typography: any SemanticTypography {
         let sans = factory.typography(scale: scale, actionWeight: .medium, design: .default)
-        let serif = factory.typography(scale: scale, actionWeight: .medium, design: .serif)
+        let serif = factory.typography(scale: scale, actionWeight: .medium, design: headingDesign)
         return ThemeSemanticTypography(
             app: SemanticTypographySet(
                 display: serif.app.display,

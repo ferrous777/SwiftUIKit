@@ -126,3 +126,57 @@ public struct WashiPalette: Sendable {
         shadow = .adaptive(light: RGB(0.25, 0.20, 0.12), dark: RGB(0.00, 0.00, 0.00))
     }
 }
+
+public extension WashiPalette {
+    /// A palette built from an app's brand colours. See `BrandColors`.
+    init(brand: BrandColors) {
+        let l = BrandRoles(primary: brand.primary.light, secondary: brand.secondary.light, accent: brand.accent.light,
+                           paper: brand.paper.light, ink: brand.ink.light, isDark: false)
+        let d = BrandRoles(primary: brand.primary.dark, secondary: brand.secondary.dark, accent: brand.accent.dark,
+                           paper: brand.paper.dark, ink: brand.ink.dark, isDark: true)
+        func pair(_ role: KeyPath<BrandRoles, RGB>) -> Color { .adaptive(light: l[keyPath: role], dark: d[keyPath: role]) }
+        let base = WashiPalette.standard
+
+        primary = pair(\.primary)
+        onPrimary = pair(\.onPrimary)
+        primaryContainer = pair(\.primaryContainer)
+        primarySubtle = pair(\.primarySubtle)
+        secondary = pair(\.secondary)
+        onSecondary = pair(\.onSecondary)
+        secondaryContainer = pair(\.secondaryContainer)
+        secondarySubtle = pair(\.secondarySubtle)
+        accent = pair(\.accent)
+        accentContainer = pair(\.accentContainer)
+        onAccent = pair(\.onAccent)
+        onAccentSubtle = pair(\.onAccentSubtle)
+        accentOlive = base.accentOlive
+        accentOliveSubtle = base.accentOliveSubtle
+        accentGreen = base.accentGreen
+        accentGreenSubtle = base.accentGreenSubtle
+        accentOrange = base.accentOrange
+        accentOrangeSubtle = base.accentOrangeSubtle
+        accentMaroon = base.accentMaroon
+        accentMaroonSubtle = base.accentMaroonSubtle
+        background = pair(\.background)
+        onBackground = pair(\.onBackground)
+        surface = pair(\.surface)
+        surfaceVariant = pair(\.surfaceVariant)
+        surfaceContainer = pair(\.surfaceContainer)
+        surfaceContainerHigh = pair(\.surfaceContainerHigh)
+        onSurface = pair(\.onSurface)
+        onSurfaceVariant = pair(\.onSurfaceVariant)
+        success = base.success
+        successContainer = base.successContainer
+        onSuccess = base.onSuccess
+        error = base.error
+        errorContainer = base.errorContainer
+        onError = base.onError
+        warning = base.warning
+        warningContainer = base.warningContainer
+        onWarning = base.onWarning
+        outline = pair(\.outline)
+        outlineVariant = pair(\.outlineVariant)
+        scrim = base.scrim
+        shadow = base.shadow
+    }
+}
