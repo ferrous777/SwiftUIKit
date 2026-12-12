@@ -1,5 +1,7 @@
 # Plan: SwiftUI Design System
 
+> **Status, December 2026:** every phase below is done. The package is now SwiftUIKit: this design system merged with DailyGrind's Core (as the Washi theme), psion-core and SwiftUIWithStyles, and split into `SwiftUIKitTokens` and `SwiftUIKit`. Paths below that start with `Tokens/`, `Themes/` or `Theme.swift` live under `Sources/SwiftUIKitTokens/`; `Core/`, `Components/` and `Natives/` live under `Sources/SwiftUIKit/`. `design-system-progress.json` records the evidence for each item. The architecture and rules here still apply to new work.
+
 Build a scalable SwiftUI design system that strictly separates **Theme** (design tokens via `@Environment`) from **Style** (per-component visual presentation via protocol + `Configuration` + resolver pattern). The system covers 8 new custom components, design-system styles for 9 native SwiftUI components, 3 concrete themes, and protocol-based **theme scales**. Every component follows the same 6-step structural rule (Configuration → Style protocol w/ DynamicProperty → Resolved* view → @Entry env value → Component view → concrete styles + dot-syntax). Async hooks are wired into each custom component. **Every component is themed by default — there is no "themed" vs "unthemed" axis, so no type or file name uses the word "Themed".**
 
 ## Architecture Summary
