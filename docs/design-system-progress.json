@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-12",
-  "overallStatus": "done",
+  "overallStatus": "in_progress",
   "phases": [
     {
       "id": "phase_1_theme_foundation",
@@ -173,12 +173,12 @@
         {
           "id": "theme_cascade_demo",
           "status": "done",
-          "evidence": "SwiftUIDemo/SwiftUIDemo/ContentView.swift uses .theme(selectedTheme) with Card/Banner/Button"
+          "evidence": "SwiftUIDemo/SwiftUIDemo/SwiftUIDemoApp.swift injects .theme(appearance.selectedTheme, scale: appearance.selectedScale); ContentView.swift shows Card, Banner and Button under it"
         },
         {
           "id": "build_cli",
           "status": "done",
-          "evidence": "GitHub Actions builds and tests on every push (.github/workflows/ci.yml)"
+          "evidence": "GitHub Actions builds and tests on pull requests and pushes to master (.github/workflows/ci.yml)"
         }
       ]
     },
@@ -212,7 +212,7 @@
     {
       "id": "phase_merge",
       "title": "Merge into SwiftUIKit",
-      "status": "done",
+      "status": "in_progress",
       "items": [
         {
           "id": "rename_to_swiftuikit",
