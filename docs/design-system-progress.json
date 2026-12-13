@@ -1,19 +1,47 @@
 {
-  "updatedAt": "2026-05-24",
-  "overallStatus": "done",
+  "updatedAt": "2026-12-12",
+  "overallStatus": "in_progress",
   "phases": [
     {
       "id": "phase_1_theme_foundation",
       "title": "Theme Foundation",
       "status": "done",
       "items": [
-        {"id": "primitive_scales", "status": "done", "evidence": "Sources/Theme/Tokens/Primitive/Primitives.swift"},
-        {"id": "semantic_protocols", "status": "done", "evidence": "Sources/Theme/Tokens/Semantic/*"},
-        {"id": "theme_protocol_entry_modifier", "status": "done", "evidence": "Sources/Theme/Theme.swift"},
-        {"id": "three_concrete_themes", "status": "done", "evidence": "Sources/Theme/Themes/StandardTheme.swift, Sources/Theme/Themes/PaperTheme.swift, Sources/Theme/Themes/ColorfulTheme.swift"},
-        {"id": "theme_scale_protocol", "status": "done", "evidence": "Sources/Theme/ThemeScale.swift (Compact/Balanced/Mega)"},
-        {"id": "semantic_sizing_tokens", "status": "done", "evidence": "Sources/Theme/Tokens/Semantic/SemanticSizing.swift"},
-        {"id": "theme_dot_syntax", "status": "done", "evidence": "Sources/Theme/Theme.swift"}
+        {
+          "id": "primitive_scales",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/Tokens/Primitive/Primitives.swift"
+        },
+        {
+          "id": "semantic_protocols",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/Tokens/Semantic/*"
+        },
+        {
+          "id": "theme_protocol_entry_modifier",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/Theme.swift"
+        },
+        {
+          "id": "three_concrete_themes",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/Themes/StandardTheme.swift, Sources/SwiftUIKitTokens/Themes/PaperTheme.swift, Sources/SwiftUIKitTokens/Themes/ColorfulTheme.swift, Sources/SwiftUIKitTokens/Themes/WashiTheme.swift (added in the merge)"
+        },
+        {
+          "id": "theme_scale_protocol",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/ThemeScale.swift (Compact/Balanced/Mega)"
+        },
+        {
+          "id": "semantic_sizing_tokens",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/Tokens/Semantic/SemanticSizing.swift"
+        },
+        {
+          "id": "theme_dot_syntax",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKitTokens/Theme.swift"
+        }
       ]
     },
     {
@@ -21,8 +49,16 @@
       "title": "Core Style Infrastructure",
       "status": "done",
       "items": [
-        {"id": "style_pattern_reference", "status": "done", "evidence": "Sources/Core/StylePattern.swift"},
-        {"id": "parameter_pack_composition_shared", "status": "done", "evidence": "Sources/Components/Card/CardStyle.swift, Sources/Components/Banner/BannerStyle.swift, Sources/Components/Nudge/NudgeStyle.swift"}
+        {
+          "id": "style_pattern_reference",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Core/StylePattern.swift"
+        },
+        {
+          "id": "parameter_pack_composition_shared",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/Card/CardStyle.swift, Sources/SwiftUIKit/Components/Banner/BannerStyle.swift, Sources/SwiftUIKit/Components/Nudge/NudgeStyle.swift"
+        }
       ]
     },
     {
@@ -30,14 +66,46 @@
       "title": "Custom Components",
       "status": "done",
       "items": [
-        {"id": "card", "status": "done", "evidence": "Sources/Components/Card/*"},
-        {"id": "banner", "status": "done", "evidence": "Sources/Components/Banner/*"},
-        {"id": "nudge", "status": "done", "evidence": "Sources/Components/Nudge/*, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "tab_group", "status": "done", "evidence": "Sources/Components/TabGroup/*, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "filter", "status": "done", "evidence": "Sources/Components/Filter/*, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "progress_indicator", "status": "done", "evidence": "Sources/Components/ProgressIndicator/*, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "tooltip", "status": "done", "evidence": "Sources/Components/ToolTip/*, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "speech_bubble", "status": "done", "evidence": "Sources/Components/SpeechBubble/*, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"}
+        {
+          "id": "card",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/Card/*"
+        },
+        {
+          "id": "banner",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/Banner/*"
+        },
+        {
+          "id": "nudge",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/Nudge/*, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "tab_group",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/TabGroup/*, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "filter",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/Filter/*, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "progress_indicator",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/ProgressIndicator/*, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "tooltip",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/ToolTip/*, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "speech_bubble",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Components/SpeechBubble/*, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        }
       ]
     },
     {
@@ -45,15 +113,51 @@
       "title": "Native Styling and Wrappers",
       "status": "done",
       "items": [
-        {"id": "button_styles", "status": "done", "evidence": "Sources/Natives/Button/ButtonStyles.swift"},
-        {"id": "toggle_styles", "status": "done", "evidence": "Sources/Natives/Toggle/ToggleStyles.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "textfield_styles", "status": "done", "evidence": "Sources/Natives/TextField/TextFieldStyles.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "progressview_styles", "status": "done", "evidence": "Sources/Natives/ProgressView/ProgressViewStyles.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "picker_style", "status": "done", "evidence": "Sources/Natives/Picker/PickerStyles.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "ds_slider", "status": "done", "evidence": "Sources/Natives/Slider/DSSlider.swift, Sources/Natives/Slider/DSSliderStyle.swift, Sources/Natives/Slider/Styles/TrackSliderStyle.swift, Sources/Natives/Slider/Styles/SegmentedSliderStyle.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "ds_stepper", "status": "done", "evidence": "Sources/Natives/Stepper/DSStepper.swift, Sources/Natives/Stepper/DSStepperStyle.swift, Sources/Natives/Stepper/Styles/InlineStepperStyle.swift, Sources/Natives/Stepper/Styles/SegmentedStepperStyle.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "label_styles", "status": "done", "evidence": "Sources/Natives/Label/LabelStyles.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"},
-        {"id": "ds_navigation_link", "status": "done", "evidence": "Sources/Natives/NavigationLink/DSNavigationLink.swift, Sources/Natives/NavigationLink/DSNavigationLinkStyle.swift, Sources/Natives/NavigationLink/Styles/RowNavigationLinkStyle.swift, Sources/Natives/NavigationLink/Styles/CardNavigationLinkStyle.swift, Demo/Sources/ContentView.swift, Demo/Resources/en.lproj/Localizable.strings"}
+        {
+          "id": "button_styles",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/Button/ButtonStyles.swift"
+        },
+        {
+          "id": "toggle_styles",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/Toggle/ToggleStyles.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "textfield_styles",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/TextField/TextFieldStyles.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "progressview_styles",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/ProgressView/ProgressViewStyles.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "picker_style",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/Picker/PickerStyles.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "ds_slider",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/Slider/DSSlider.swift, Sources/SwiftUIKit/Natives/Slider/DSSliderStyle.swift, Sources/SwiftUIKit/Natives/Slider/Styles/TrackSliderStyle.swift, Sources/SwiftUIKit/Natives/Slider/Styles/SegmentedSliderStyle.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "ds_stepper",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/Stepper/DSStepper.swift, Sources/SwiftUIKit/Natives/Stepper/DSStepperStyle.swift, Sources/SwiftUIKit/Natives/Stepper/Styles/InlineStepperStyle.swift, Sources/SwiftUIKit/Natives/Stepper/Styles/SegmentedStepperStyle.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "label_styles",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/Label/LabelStyles.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        },
+        {
+          "id": "ds_navigation_link",
+          "status": "done",
+          "evidence": "Sources/SwiftUIKit/Natives/NavigationLink/DSNavigationLink.swift, Sources/SwiftUIKit/Natives/NavigationLink/DSNavigationLinkStyle.swift, Sources/SwiftUIKit/Natives/NavigationLink/Styles/RowNavigationLinkStyle.swift, Sources/SwiftUIKit/Natives/NavigationLink/Styles/CardNavigationLinkStyle.swift, SwiftUIDemo/SwiftUIDemo/ContentView.swift, Sources/SwiftUIKit/Resources/en.lproj/Localizable.strings"
+        }
       ]
     },
     {
@@ -61,9 +165,21 @@
       "title": "Demo and Validation",
       "status": "done",
       "items": [
-        {"id": "contentview_showcase", "status": "done", "evidence": "Demo/Sources/ContentView.swift"},
-        {"id": "theme_cascade_demo", "status": "done", "evidence": "Demo/Sources/ContentView.swift uses .theme(selectedTheme) with Card/Banner/Button"},
-        {"id": "build_cli", "status": "done", "evidence": "User confirmed successful compile on 2026-05-24; avoid redundant rebuilds without intervening code changes"}
+        {
+          "id": "contentview_showcase",
+          "status": "done",
+          "evidence": "SwiftUIDemo/SwiftUIDemo/ContentView.swift"
+        },
+        {
+          "id": "theme_cascade_demo",
+          "status": "done",
+          "evidence": "SwiftUIDemo/SwiftUIDemo/SwiftUIDemoApp.swift injects .theme(appearance.selectedTheme, scale: appearance.selectedScale); ContentView.swift shows Card, Banner and Button under it"
+        },
+        {
+          "id": "build_cli",
+          "status": "done",
+          "evidence": "GitHub Actions builds and tests on pull requests and pushes to master (.github/workflows/ci.yml)"
+        }
       ]
     },
     {
@@ -71,10 +187,68 @@
       "title": "Agent and Skill Authoring",
       "status": "done",
       "items": [
-        {"id": "agents_file", "status": "done", "evidence": ".github/agents/design-system-plan-continuation.agent.md, .github/agents/design-system-bootstrap.agent.md, AGENTS.md"},
-        {"id": "copilot_instructions", "status": "done", "evidence": ".github/copilot-instructions.md, .github/instructions/design-system.instructions.md"},
-        {"id": "prompt_templates", "status": "done", "evidence": ".github/prompts/new-component.prompt.md, .github/prompts/update-component.prompt.md, .github/prompts/add-style.prompt.md, .github/prompts/new-theme.prompt.md, .github/prompts/bootstrap-design-system.prompt.md"},
-        {"id": "skill_files", "status": "done", "evidence": ".github/skills/design-system-component/SKILL.md, .github/skills/design-system-token/SKILL.md, .github/skills/design-system-bootstrap/SKILL.md"}
+        {
+          "id": "agents_file",
+          "status": "done",
+          "evidence": ".github/agents/design-system-plan-continuation.agent.md, .github/agents/design-system-bootstrap.agent.md, AGENTS.md"
+        },
+        {
+          "id": "copilot_instructions",
+          "status": "done",
+          "evidence": ".github/copilot-instructions.md, .github/instructions/design-system.instructions.md"
+        },
+        {
+          "id": "prompt_templates",
+          "status": "done",
+          "evidence": ".github/prompts/new-component.prompt.md, .github/prompts/update-component.prompt.md, .github/prompts/add-style.prompt.md, .github/prompts/new-theme.prompt.md, .github/prompts/bootstrap-design-system.prompt.md"
+        },
+        {
+          "id": "skill_files",
+          "status": "done",
+          "evidence": ".github/skills/design-system-component/SKILL.md, .github/skills/design-system-token/SKILL.md, .github/skills/design-system-bootstrap/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "phase_merge",
+      "title": "Merge into SwiftUIKit",
+      "status": "in_progress",
+      "items": [
+        {
+          "id": "rename_to_swiftuikit",
+          "status": "done",
+          "evidence": "Repository renamed from SwiftUI-Design-System; Package.swift products SwiftUIKit and SwiftUIKitTokens"
+        },
+        {
+          "id": "dailygrind_core_merged",
+          "status": "done",
+          "evidence": "#2 (82b90ff): DailyGrind's Core look as the Washi theme, Sources/SwiftUIKitTokens/Themes/WashiTheme.swift and WashiPalette.swift"
+        },
+        {
+          "id": "psion_core_and_swiftuiwithstyles_merged",
+          "status": "done",
+          "evidence": "#2 (82b90ff); both repositories archived"
+        },
+        {
+          "id": "tokens_only_product",
+          "status": "done",
+          "evidence": "Package.swift: SwiftUIKitTokens library for apps that draw their own components"
+        },
+        {
+          "id": "tests",
+          "status": "done",
+          "evidence": "Tests/SwiftUIKitTests: ComponentTests.swift, ThemeTests.swift, SnapshotTests.swift"
+        },
+        {
+          "id": "ci",
+          "status": "done",
+          "evidence": "#1 (77e14ff): .github/workflows/ci.yml; swift-tools-version 6.2"
+        },
+        {
+          "id": "release_1_0_1",
+          "status": "todo",
+          "evidence": "Tag 1.0.1 from master so apps get the tools 6.2 manifest (issue #8)"
+        }
       ]
     }
   ]
