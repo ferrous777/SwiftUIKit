@@ -28,7 +28,11 @@ final class AppearanceStore: ObservableObject {
         ThemeOption(id: "standard", nameKey: "appearance.theme.standard", make: { StandardTheme(scale: $0) }),
         ThemeOption(id: "paper", nameKey: "appearance.theme.paper", make: { PaperTheme(scale: $0) }),
         ThemeOption(id: "colorful", nameKey: "appearance.theme.colorful", make: { ColorfulTheme(scale: $0) }),
-        ThemeOption(id: "washi", nameKey: "appearance.theme.washi", make: { WashiTheme(scale: $0) })
+        ThemeOption(id: "washi", nameKey: "appearance.theme.washi", make: { WashiTheme(scale: $0) }),
+        ThemeOption(id: "sumi", nameKey: "appearance.theme.sumi", make: { SumiTheme(scale: $0) }),
+        ThemeOption(id: "sepia", nameKey: "appearance.theme.sepia", make: { SepiaTheme(scale: $0) }),
+        ThemeOption(id: "felt", nameKey: "appearance.theme.felt", make: { FeltTheme(scale: $0) }),
+        ThemeOption(id: "market", nameKey: "appearance.theme.market", make: { MarketTheme(scale: $0) })
     ]
 
     let scaleOptions: [ScaleOption] = [
@@ -164,6 +168,7 @@ struct ContentView: View {
     }
 
     @Environment(\.theme) private var theme
+    @State private var path = DemoLaunchOptions.screens
 
     var body: some View {
         ZStack {
@@ -171,7 +176,7 @@ struct ContentView: View {
                 .surfaceTexture(theme.colors.texture.surface, cornerRadius: 0)
                 .ignoresSafeArea()
 
-            NavigationStack {
+            NavigationStack(path: $path) {
                 List {
                     Section(DSLocalizedString("content.components.section")) {
                         ForEach(ComponentCatalogItem.allCases) { item in

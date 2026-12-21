@@ -46,6 +46,10 @@
 "appearance.theme.paper" = "Paper";
 "appearance.theme.washi" = "Washi";
 "appearance.theme.colorful" = "Colorful";
+"appearance.theme.sumi" = "Sumi";
+"appearance.theme.sepia" = "Sepia";
+"appearance.theme.felt" = "Felt";
+"appearance.theme.market" = "Market";
 
 "appearance.scale.compact" = "Compact";
 "appearance.scale.balanced" = "Balanced";
