@@ -1,13 +1,18 @@
 import SwiftUI
 import Testing
 @testable import SwiftUIKit
+@testable import SwiftUIKitTokens
 
 /// Every theme the package ships, by name.
 let allThemes: [(name: String, make: @Sendable (any Scale) -> any Theme)] = [
     ("standard", { StandardTheme(scale: $0) }),
     ("paper", { PaperTheme(scale: $0) }),
     ("colorful", { ColorfulTheme(scale: $0) }),
-    ("washi", { WashiTheme(scale: $0) })
+    ("washi", { WashiTheme(scale: $0) }),
+    ("sumi", { SumiTheme(scale: $0) }),
+    ("sepia", { SepiaTheme(scale: $0) }),
+    ("felt", { FeltTheme(scale: $0) }),
+    ("market", { MarketTheme(scale: $0) })
 ]
 
 struct ThemeTests {
@@ -58,7 +63,7 @@ struct ThemeTests {
     }
 
     @Test func dotSyntaxReachesEveryTheme() {
-        let themes: [any Theme] = [.standard, .paper, .colorful, .washi]
+        let themes: [any Theme] = [.standard, .paper, .colorful, .washi, .sumi, .sepia, .felt, .market]
         #expect(themes.count == allThemes.count)
     }
 
@@ -77,6 +82,109 @@ struct ThemeTests {
 
     @Test func themesWithoutAShadowColourCastBlack() {
         #expect(StandardTheme().colors.shadow == .black)
+    }
+
+    @Test func sumiIsSquareCutWithSerifReadingText() {
+        let theme = SumiTheme()
+        #expect(theme.radius.control == 4)
+        #expect(theme.radius.surface == 6)
+        #expect(theme.typography.app.display.design == .serif)
+        #expect(theme.typography.app.body.design == .serif)
+        #expect(theme.typography.app.action.design == .default)
+        #expect(theme.typography.app.action.weight == .medium)
+        #expect(theme.colors.texture.surface == SemanticTextureStyle.none)
+    }
+
+    @Test func sepiaIsSerifThroughoutOnTexturedPaper() {
+        let theme = SepiaTheme()
+        #expect(theme.radius.control == 6)
+        #expect(theme.radius.surface == 10)
+        #expect(theme.typography.app.display.design == .serif)
+        #expect(theme.typography.app.body.design == .serif)
+        #expect(theme.typography.app.action.design == .serif)
+        #expect(theme.typography.app.action.weight == .semibold)
+        #expect(theme.colors.texture.surface == .paper)
+    }
+
+    @Test func feltIsRoundedWithCardCornersAndANap() {
+        let theme = FeltTheme()
+        #expect(theme.radius.control == 10)
+        #expect(theme.radius.surface == 14)
+        #expect(theme.typography.app.display.design == .rounded)
+        #expect(theme.typography.app.body.design == .rounded)
+        #expect(theme.typography.app.action.weight == .bold)
+        #expect(theme.colors.texture.surface == .washi)
+    }
+
+    @Test func marketHasRoundedHeadingsHeavyActionsAndGenerousCorners() {
+        let theme = MarketTheme()
+        #expect(theme.radius.control == 14)
+        #expect(theme.radius.surface == 20)
+        #expect(theme.typography.app.display.design == .rounded)
+        #expect(theme.typography.app.body.design == .default)
+        #expect(theme.typography.app.action.weight == .heavy)
+        #expect(theme.colors.texture.surface == SemanticTextureStyle.none)
+    }
+
+    @Test @MainActor func paletteThemesMapTheirPigments() {
+        // Adaptive colours are compared by what they resolve to in each appearance.
+        func same(_ color: Color, _ role: (Pigments) -> RGB, in palette: ThemePalette) -> Bool {
+            [(ColorScheme.light, palette.light), (.dark, palette.dark)].allSatisfy { scheme, pigments in
+                var environment = EnvironmentValues()
+                environment.colorScheme = scheme
+                let resolved = color.resolve(in: environment)
+                let rgb = role(pigments)
+                return abs(Double(resolved.red) - rgb.red) < 0.005
+                    && abs(Double(resolved.green) - rgb.green) < 0.005
+                    && abs(Double(resolved.blue) - rgb.blue) < 0.005
+                    && resolved.opacity == 1
+            }
+        }
+        let palettes: [(theme: any Theme, palette: ThemePalette)] = [
+            (SumiTheme(), .sumi), (SepiaTheme(), .sepia), (FeltTheme(), .felt), (MarketTheme(), .market)
+        ]
+        for (theme, palette) in palettes {
+            let colors = theme.colors
+            #expect(same(colors.background.canvas, \.background, in: palette), "background.canvas")
+            #expect(same(colors.surface.primary, \.surface, in: palette), "surface.primary")
+            #expect(same(colors.text.primary, \.ink, in: palette), "text.primary")
+            #expect(same(colors.interactive.primaryButton.rest.background, \.primary, in: palette), "interactive.primaryButton.rest.background")
+            #expect(same(colors.interactive.secondaryButton.rest.foreground, \.secondary, in: palette), "interactive.secondaryButton.rest.foreground")
+            #expect(same(colors.feedback.info.onSurface, \.accent, in: palette), "feedback.info.onSurface")
+            #expect(same(colors.shadow, \.shadow, in: palette), "shadow")
+            // Tooltips and nudges draw on-primary text on the overlay, so it is the ink.
+            #expect(same(colors.overlay.primary, \.ink, in: palette), "overlay.primary")
+        }
+    }
+
+    @Test func paletteThemesShareNoCanvasOrPrimary() {
+        let palettes: [ThemePalette] = [.sumi, .sepia, .felt, .market]
+        for appearance in [\ThemePalette.light, \ThemePalette.dark] {
+            let pigments = palettes.map { $0[keyPath: appearance] }
+            for (index, one) in pigments.enumerated() {
+                for other in pigments[(index + 1)...] {
+                    #expect(one.background != other.background)
+                    #expect(one.primary != other.primary)
+                    #expect(one.ink != other.ink)
+                }
+            }
+        }
+    }
+
+    @Test(arguments: ["sumi", "sepia", "felt", "market"])
+    @MainActor func paletteThemesChangeBetweenLightAndDark(name: String) throws {
+        let theme = try #require(allThemes.first { $0.name == name }).make(BalancedScale())
+        var light = EnvironmentValues()
+        light.colorScheme = .light
+        var dark = EnvironmentValues()
+        dark.colorScheme = .dark
+        let canvas = theme.colors.background.canvas
+        // A light page by day and a dark one at night, with the text the other way round.
+        #expect(canvas.resolve(in: light).green > 0.85)
+        #expect(canvas.resolve(in: dark).green < 0.15)
+        let text = theme.colors.text.primary
+        #expect(text.resolve(in: light).green < 0.2)
+        #expect(text.resolve(in: dark).green > 0.75)
     }
 
     @Test @MainActor func washiColoursChangeBetweenLightAndDark() {

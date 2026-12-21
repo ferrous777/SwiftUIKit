@@ -116,6 +116,26 @@ struct ComponentTests {
         #expect(Icon.color(for: .custom(.blue), in: theme) == .blue)
     }
 
+    // MARK: - Checkbox
+
+    @Test(arguments: allThemes.map(\.name))
+    func checkboxThatIsOffKeepsAnOutline(name: String) throws {
+        let theme = try #require(allThemes.first { $0.name == name }).make(BalancedScale())
+        let ghost = theme.colors.interactive.ghostButton
+        let off = CheckboxToggleStyle.boxColors(isOn: false, isEnabled: true, in: theme)
+        #expect(off.border == theme.colors.border.strong)
+        #expect(off.background == ghost.rest.background)
+        let on = CheckboxToggleStyle.boxColors(isOn: true, isEnabled: true, in: theme)
+        #expect(on.border == ghost.selected.border)
+        #expect(on.background == ghost.selected.background)
+        let disabledOff = CheckboxToggleStyle.boxColors(isOn: false, isEnabled: false, in: theme)
+        #expect(disabledOff.border == theme.colors.border.subtle)
+        #expect(disabledOff.foreground == ghost.disabled.foreground)
+        let disabledOn = CheckboxToggleStyle.boxColors(isOn: true, isEnabled: false, in: theme)
+        #expect(disabledOn.border == theme.colors.border.subtle)
+        #expect(disabledOn.foreground == ghost.disabled.foreground)
+    }
+
     // MARK: - InputField
 
     @Test func inputFieldState() {
@@ -129,7 +149,7 @@ struct ComponentTests {
 
     @Test func inputFieldBorderFollowsValidation() {
         let theme = StandardTheme()
-        #expect(ValidatedTextFieldStyle.borderColor(for: .normal, in: theme) == theme.colors.border.subtle)
+        #expect(ValidatedTextFieldStyle.borderColor(for: .normal, in: theme) == theme.colors.border.strong)
         #expect(ValidatedTextFieldStyle.borderColor(for: .error, in: theme) == theme.colors.feedback.danger.onSurface)
         #expect(ValidatedTextFieldStyle.borderColor(for: .success, in: theme) == theme.colors.feedback.success.onSurface)
     }

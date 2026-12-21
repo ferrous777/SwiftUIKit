@@ -109,6 +109,19 @@ struct SnapshotTests {
         }
     }
 
+    /// No theme is another one under a new name: every pair of galleries differs visibly.
+    @Test func everyThemeLooksDifferentFromEveryOther() throws {
+        let images = try allThemes.map { (name: $0.name, image: try render(themeName: $0.name, scheme: .light)) }
+        for (index, one) in images.enumerated() {
+            for other in images[(index + 1)...] {
+                // Different fonts and radii can change the height, which is a difference in itself.
+                if let difference = Self.fractionOfPixelsThatDiffer(one.image, other.image) {
+                    #expect(difference > 0.1, "\(one.name) and \(other.name) differ in only \(difference * 100)% of pixels")
+                }
+            }
+        }
+    }
+
     // MARK: - Rendering
 
     private func render(themeName: String, scheme: ColorScheme) throws -> CGImage {

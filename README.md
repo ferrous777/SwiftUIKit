@@ -56,6 +56,10 @@ Read tokens anywhere with `@Environment(\.theme)`:
 | `.paper` | Warm neutrals with a paper texture |
 | `.colorful` | Saturated accents |
 | `.washi` | DailyGrind's look: cream paper, sage ink, terracotta, serif headings, light and dark |
+| `.sumi` | Ink on night, for long reading and Japanese text: cool rice paper and indigo by day, deep indigo night after dark, serif reading text, square-cut corners |
+| `.sepia` | An old book: tan pages, walnut leather and book-cloth blue, lamplit coffee brown in dark mode, serif throughout, paper texture |
+| `.felt` | A card table: felt green, cream cards and brass, rounded type, card corners |
+| `.market` | A bright kitchen or market stall: white with basil, tomato, aubergine and saffron, rounded headings, heavy actions, generous corners |
 
 Each theme takes a scale (`.compact`, `.balanced`, `.mega`) that resizes spacing, controls, type and radius together: `.theme(WashiTheme(scale: .compact))`. `WashiPalette` exposes the Washi pigments that have no semantic role, such as `accentOlive`.
 
@@ -78,7 +82,7 @@ xcodebuild -scheme SwiftUIKit-Package \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
-The suites cover the tokens of every theme and scale, each component's state and colour logic, and a snapshot of a component gallery in every theme, in light and dark mode.
+The suites cover the tokens of every theme and scale, WCAG AA contrast for the colour pairs the components draw (the four themes that predate the check are exempt until issue #6), each component's state and colour logic, and a snapshot of a component gallery in every theme, in light and dark mode.
 
 Snapshot references are stored per platform and OS major version under `Tests/SwiftUIKitTests/__Snapshots__/`, because text rendering shifts between OS releases. On an OS with no references, the snapshot tests record new ones and pass; commit them to start checking on that OS. To accept an intended visual change, delete the affected references and run the tests again.
 

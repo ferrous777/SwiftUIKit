@@ -87,3 +87,23 @@ public extension Theme where Self == WashiTheme {
         WashiTheme(scale: scale, palette: WashiPalette(brand: colors), headingDesign: headingDesign, texture: texture)
     }
 }
+
+public extension Theme where Self == SumiTheme {
+    /// Ink on night: cool rice paper by day, deep indigo after dark, serif reading text.
+    static var sumi: SumiTheme { .init() }
+}
+
+public extension Theme where Self == SepiaTheme {
+    /// An old book: tan pages, walnut leather and book-cloth blue, serif throughout.
+    static var sepia: SepiaTheme { .init() }
+}
+
+public extension Theme where Self == FeltTheme {
+    /// A card table: felt green, cream cards and brass, with rounded type.
+    static var felt: FeltTheme { .init() }
+}
+
+public extension Theme where Self == MarketTheme {
+    /// A market stall: bright white with basil, tomato, aubergine and saffron.
+    static var market: MarketTheme { .init() }
+}
