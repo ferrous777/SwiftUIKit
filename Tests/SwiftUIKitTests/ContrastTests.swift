@@ -111,6 +111,14 @@ struct ContrastTests {
         glyph("focus ring on canvas", c.border.focus, on: canvas)
         glyph("outline on canvas", c.border.strong, on: canvas)
         glyph("outline on surface", c.border.strong, on: c.surface.primary)
+        // The same boundaries as the components resolve them: an empty input field, and a
+        // checkbox that is off, which has no fill or checkmark to show where it is.
+        let field = ValidatedTextFieldStyle.borderColor(for: .normal, in: theme)
+        glyph("input field outline on canvas", field, on: canvas)
+        glyph("input field outline on its fill", field, on: c.surface.primary)
+        let box = CheckboxToggleStyle.boxColors(isOn: false, isEnabled: true, in: theme).border
+        glyph("unchecked checkbox on canvas", box, on: canvas)
+        glyph("unchecked checkbox on surface", box, on: c.surface.primary)
         return pairs
     }
 

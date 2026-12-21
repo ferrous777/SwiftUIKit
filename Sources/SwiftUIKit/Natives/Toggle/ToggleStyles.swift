@@ -53,11 +53,7 @@ public struct CheckboxToggleStyle: ToggleStyle {
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
-        let states = theme.colors.interactive.ghostButton
-        let palette: SemanticInteractiveControlColors = {
-            guard isEnabled else { return states.disabled }
-            return configuration.isOn ? states.selected : states.rest
-        }()
+        let palette = Self.boxColors(isOn: configuration.isOn, isEnabled: isEnabled, in: theme)
 
         return Button {
             withAnimation(theme.motion.subtle) {
@@ -88,6 +84,22 @@ public struct CheckboxToggleStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
+    }
+
+    /// The colours of the box. A box that is off or disabled has no fill, so its outline is
+    /// the theme's border rather than the ghost button's clear one.
+    static func boxColors(isOn: Bool, isEnabled: Bool, in theme: any Theme) -> SemanticInteractiveControlColors {
+        let colors = theme.colors
+        let states = colors.interactive.ghostButton
+        if isOn, isEnabled {
+            return states.selected
+        }
+        let base = isEnabled ? states.rest : states.disabled
+        return SemanticInteractiveControlColors(
+            foreground: base.foreground,
+            background: base.background,
+            border: isEnabled ? colors.border.strong : colors.border.subtle
+        )
     }
 }
 

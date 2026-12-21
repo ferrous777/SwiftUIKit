@@ -28,7 +28,8 @@ public struct ValidatedTextFieldStyle: TextFieldStyle {
 
     static func borderColor(for state: InputValidationState, in theme: any Theme) -> Color {
         switch state {
-        case .normal: theme.colors.border.subtle
+        // The outline is all that marks an empty field, so it is the strong border.
+        case .normal: theme.colors.border.strong
         case .error: theme.colors.feedback.danger.onSurface
         case .success: theme.colors.feedback.success.onSurface
         }
